@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Tugas Tim - Acara Istiqlal 2025</title>
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159895;
+            --accent: #57cc99;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .search-container {
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+        
+        .search-container input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .search-container button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 15px;
+            margin-left: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            overflow-x: auto;
+            padding: 10px 0;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+        
+        .filter-buttons::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .filter-button {
+            padding: 8px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .filter-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        
+        .team-title {
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .team-toggle {
+            background: var(--light);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .team-content {
+            display: none;
+        }
+        
+        .team-content.expanded {
+            display: block;
+        }
+        
+        .team-members {
+            list-style-type: none;
+            margin-bottom: 15px;
+        }
+        
+        .team-members li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .team-members li:last-child {
+            border-bottom: none;
+        }
+        
+        .coordinator {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-left: 8px;
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .badge-coordinator {
+            background: var(--accent);
+        }
+        
+        .tasks-list, .authority-list {
+            margin-top: 15px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 8px;
+        }
+        
+        .task-item, .authority-item {
+            padding: 10px;
+            border-left: 3px solid var(--secondary);
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .task-item {
+            border-left-color: var(--secondary);
+        }
+        
+        .authority-item {
+            border-left-color: var(--accent);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            padding: 12px 0;
+            text-align: center;
+            flex: 1;
+            font-size: 0.8rem;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .content-section {
+            display: none;
+            padding-bottom: 70px;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+        
+        .event-highlights {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .event-date {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .important-notes {
+            background: #fff9e6;
+            border-left: 4px solid var(--warning);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .important-notes h3 {
+            color: var(--warning);
+            margin-bottom: 10px;
+        }
+        
+        .notes-list {
+            padding-left: 20px;
+        }
+        
+        .notes-list li {
+            margin-bottom: 8px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .team-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">BY</div>
+                <h1>Acara Istiqlal 2025</h1>
+                <p>Manajemen Tugas dan Wewenang Tim</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-section active" id="teams">
+            <div class="event-highlights">
+                <h2>Acara Buya Yahya</h2>
+                <div class="event-date">20 September 2025 - Masjid Istiqlal, Jakarta</div>
+                <p>Pemateri: Buya Yahya, Ippho Santosa, Ricky Harun</p>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Cari tim, anggota, atau tugas...">
+                <button id="searchButton">
+                    <i>🔍</i>
+                </button>
+            </div>
+            
+            <div class="filter-buttons">
+                <div class="filter-button active" data-filter="all">Semua Tim</div>
+                <div class="filter-button" data-filter="important">Prioritas Utama</div>
+                <div class="filter-button" data-filter="security">Keamanan</div>
+                <div class="filter-button" data-filter="logistics">Logistik</div>
+                <div class="filter-button" data-filter="guest">Tamu & VIP</div>
+            </div>
+            
+            <div id="teamList">
+                <!-- Tim akan dimuat di sini oleh JavaScript -->
+            </div>
+        </div>
+        
+        <div class="content-section" id="info">
+            <div class="event-highlights">
+                <h2>Informasi Penting</h2>
+                <div class="event-date">20 September 2025 - Masjid Istiqlal, Jakarta</div>
+            </div>
+            
+            <div class="important-notes">
+                <h3>Hal-Hal yang Perlu Diperhatikan</h3>
+                <ol class="notes-list">
+                    <li>Konfirmasi Kehadiran Pemateri dan Tamu VIP - Pastikan semua sudah confirm dan mengetahui jadwal.</li>
+                    <li>Simulasi Acara - Jalankan gladi bersih untuk semua tim.</li>
+                    <li>Kesiapan Teknis - Sound system, lighting, dan multimedia harus diuji coba minimal H-1.</li>
+                    <li>Koordinasi dengan Pengelola Masjid Istiqlal - Pastikan semua prosedur dan perizinan sudah clear.</li>
+                    <li>Sistem Komunikasi - Gunakan HT atau grup WhatsApp untuk koordinasi cepat.</li>
+                    <li>Antisipasi Cuaca - Siapkan tenda cadangan jika hujan.</li>
+                    <li>Pengamanan dan Evakuasi - Pastikan semua tim paham prosedur darurat.</li>
+                    <li>Distribusi Konsumsi - Pastikan tidak ada yang kekurangan atau tertukar.</li>
+                    <li>Pengelolaan Sampah - Siapkan tempat sampah dan tim kebersihan yang memadai.</li>
+                    <li>Evaluasi Pasca Acara - Jadwalkan rapat evaluasi untuk perbaikan ke depan.</li>
+                </ol>
+            </div>
+            
+            <div class="team-card">
+                <h3 class="team-title">Timeline Persiapan</h3>
+                <ul class="team-members">
+                    <li>1 Juli - 31 Agustus: Persiapan awal</li>
+                    <li>1 - 15 September: Koordinasi dengan semua tim</li>
+                    <li>16 September: Gladi resik</li>
+                    <li>19 September: Persiapan akhir</li>
+                    <li>20 September: Hari Acara</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav">
+        <a href="#" class="nav-item active" data-target="teams">
+            <i>👥</i>
+            <span>Tim</span>
+        </a>
+        <a href="#" class="nav-item" data-target="info">
+            <i>ℹ️</i>
+            <span>Info</span>
+        </a>
+    </div>
+
+    <script>
+        // Data tim, tugas, dan wewenang
+        const teamsData = [
+            {
+                id: 1,
+                name: "Ketua Panitia",
+                members: ["Abah H Deni"],
+                tasks: [
+                    "Mengawasi dan memastikan seluruh rangkaian acara berjalan sesuai rencana",
+                    "Mengambil keputusan strategis terkait perubahan atau penyesuaian acara",
+                    "Menjadi penghubung utama dengan pemateri (Buya Yahya, Ippho Santosa, Ricky Harun) dan pihak Masjid Istiqlal",
+                    "Memastikan semua tim bekerja secara terkoordinasi dan sesuai timeline",
+                    "Menjadi penanggung jawab akhir atas keseluruhan acara"
+                ],
+                authorities: [
+                    "Memberikan instruksi kepada semua koordinator tim",
+                    "Mengalokasikan anggaran darurat jika diperlukan",
+                    "Menandatangani dokumen resmi yang terkait dengan acara"
+                ],
+                category: "important"
+            },
+            {
+                id: 2,
+                name: "Koordinator Lapangan",
+                members: ["Kang Naih"],
+                tasks: [
+                    "Mengkoordinasikan persiapan lapangan: tata letak panggung, kursi, sound system, dan dekorasi",
+                    "Memastikan semua perlengkapan acara tersedia dan berfungsi dengan baik",
+                    "Mengatur pergerakan tim di lapangan agar tidak terjadi tumpang tindih",
+                    "Mengawasi proses setup dan breakdown acara",
+                    "Melaporkan perkembangan lapangan kepada Ketua Panitia"
+                ],
+                authorities: [
+                    "Mengatur penempatan dan penggunaan area di dalam dan luar masjid",
+                    "Meminta bantuan dari tim lain jika diperlukan",
+                    "Menghentikan sementara kegiatan jika ditemukan potensi gangguan keamanan atau teknis"
+                ],
+                category: "important"
+            },
+            {
+                id: 3,
+                name: "Humas & Sponsor",
+                members: ["Abah H. Lucky", "Abah H. Mulyana", "Abah H. M. Nur"],
+                tasks: [
+                    "Menjalin komunikasi dengan sponsor dan donatur",
+                    "Mengatur protokol kedatangan tamu VIP dan pemateri",
+                    "Menyiapkan press release dan mengelola media",
+                    "Membuat laporan dokumentasi dan publikasi pascaacara",
+                    "Mengkoordinasikan kebutuhan logistik dan sponsorship"
+                ],
+                authorities: [
+                    "Menandatangani surat kerjasama dengan sponsor",
+                    "Mengatur akses khusus untuk media dan tamu VIP",
+                    "Menggunakan dana sponsor sesuai dengan kesepakatan"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 4,
+                name: "Tim Acara",
+                members: ["Pak H Welly (Koordinator)", "Pak H. Toni", "Bang Rama (ab barat)", "Bang Reza (ab barat)"],
+                tasks: [
+                    "Menyusun rundown acara secara detail",
+                    "Mengkoordinasikan dengan pemateri dan moderator",
+                    "Memastikan materi presentasi (slide, video) siap dan teruji",
+                    "Mengatur urutan penampilan dan waktu secara ketat",
+                    "Menyiapkan konten pengisi acara (mc, pembacaan ayat, dll)"
+                ],
+                authorities: [
+                    "Mengatur urutan acara dan mengubahnya jika diperlukan atas persetujuan Ketua",
+                    "Mengintervensi jalannya acara jika terjadi keterlambatan atau kesalahan",
+                    "Meminta dukungan teknis dari tim multimedia jika diperlukan"
+                ],
+                category: "important"
+            },
+            {
+                id: 5,
+                name: "Tim Penyambut Tamu VIP",
+                members: ["Abah H. Syahid (Koordinator)", "Abah H. Lucky"],
+                tasks: [
+                    "Menyiapkan daftar tamu VIP dan pemateri",
+                    "Menyambut dan mengantarkan tamu VIP ke tempat duduk",
+                    "Memastikan kebutuhan tamu VIP terpenuhi (konsumsi, tempat duduk, dll)",
+                    "Berkoordinasi dengan tim keamanan untuk akses tamu VIP",
+                    "Memberikan cenderamata atau paket khusus untuk tamu VIP"
+                ],
+                authorities: [
+                    "Memberikan akses khusus ke area VIP",
+                    "Memindahkan tempat duduk tamu VIP jika diperlukan",
+                    "Meminta bantuan tim konsumsi atau keamanan jika dibutuhkan"
+                ],
+                category: "guest"
+            },
+            {
+                id: 6,
+                name: "Tim Konsumsi VIP",
+                members: ["Umi H. Inneke (Koordinator)", "Bu Dede", "Bu Nita", "Teh Asti (ab barat)", "Neng Nurjamil (ab barat)", "Teh Rani (ab barat)"],
+                tasks: [
+                    "Menyusun menu dan jumlah konsumsi untuk tamu VIP dan panitia",
+                    "Mengatur distribusi konsumsi secara efisien dan higienis",
+                    "Memastikan ketersediaan air mineral, snack, dan makanan utama",
+                    "Berkoordinasi dengan tim kebersihan untuk pengelolaan sampah",
+                    "Membuat laporan penggunaan konsumsi"
+                ],
+                authorities: [
+                    "Memilih vendor catering yang memenuhi standar",
+                    "Mengatur penempatan area distribusi konsumsi",
+                    "Menolak konsumsi yang tidak memenuhi standar kualitas"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 7,
+                name: "Tim Pengamanan Ruangan Buya & Tamu VIP",
+                members: ["Abah H. Kukuh (Koordinator)", "Abah H. Ardan"],
+                tasks: [
+                    "Mengamankan area khusus Buya Yahya dan tamu VIP",
+                    "Memastikan hanya orang yang berwenang yang masuk ke area tersebut",
+                    "Berkoordinasi dengan tim keamanan mobile dan pengawalan",
+                    "Melakukan sweeping keamanan sebelum dan selama acara",
+                    "Membuat prosedur evakuasi jika terjadi keadaan darurat"
+                ],
+                authorities: [
+                    "Melarang orang yang tidak berkepentingan masuk",
+                    "Meminta bantuan tim keamanan mobile jika diperlukan",
+                    "Mengeluarkan orang yang mencurigakan dari area terbatas"
+                ],
+                category: "security"
+            },
+            {
+                id: 8,
+                name: "Tim Keamanan Kegiatan (Mobile)",
+                members: ["Kang Parman (Koordinator)", "Pak Ahmad - Panongan", "Pak Usman - Panongan", "Pak Ruri - Panongan"],
+                tasks: [
+                    "Berpatroli di area parkir dan sekitar lokasi acara",
+                    "Mengantisipasi kerumunan massa dan mengatur antrian",
+                    "Menjaga ketertiban dan keamanan selama acara",
+                    "Berkoordinasi dengan petugas keamanan Istiqlal",
+                    "Menangani situasi darurat seperti medical emergency atau konflik"
+                ],
+                authorities: [
+                    "Memberikan peringatan kepada pengunjung yang melanggar aturan",
+                    "Meminta bantuan kepolisian jika diperlukan",
+                    "Menutup sementara akses jika terjadi kepadatan"
+                ],
+                category: "security"
+            },
+            {
+                id: 9,
+                name: "Tim Pengawalan Buya",
+                members: ["Pak Sutara (Koordinator)", "Mas Man. Panongan", "Pak Asep. Bekasi", "Irwan (AB Bogor)"],
+                tasks: [
+                    "Menjaga keamanan dan kenyamanan Buya Yahya selama di lokasi",
+                    "Mengatur pergerakan Buya Yahya dari dan ke kendaraan",
+                    "Berkoordinasi dengan tim pengamanan ruangan dan keamanan mobile",
+                    "Memastikan tidak ada gangguan dari massa selama perjalanan",
+                    "Menyiapkan rute alternatif jika diperlukan"
+                ],
+                authorities: [
+                    "Membatasi pendekatan kepada Buya Yahya",
+                    "Meminta bantuan keamanan tambahan jika diperlukan",
+                    "Mengubah rute perjalanan jika dianggap tidak aman"
+                ],
+                category: "security"
+            },
+            {
+                id: 10,
+                name: "Tim Gerbang Al-Ghoffar (Dekat Pertamina)",
+                members: ["Pak Bandi. Panongan (Koordinator)", "Pak H. Jaenul", "Pak H. Latief"],
+                tasks: [
+                    "Mengatur arus masuk dan keluar jamaah",
+                    "Memastikan jamaah tidak membawa barang berbahaya",
+                    "Memberikan informasi kepada jamaah tentang lokasi dan acara",
+                    "Berkoordinasi dengan tim keamanan untuk antisipasi kerumunan",
+                    "Menutup gerbang jika kapasitas sudah penuh"
+                ],
+                authorities: [
+                    "Melarang masuk jika kapasitas sudah penuh",
+                    "Meminta jamaah untuk diperiksa secara acak",
+                    "Menutup sementara gerbang jika terjadi masalah"
+                ],
+                category: "security"
+            },
+            {
+                id: 11,
+                name: "Tim Gerbang Al-Salam (Dekat St. Juanda)",
+                members: ["Pak Afwan. Panongan (Koordinator)"],
+                tasks: [
+                    "Mengatur arus masuk dan keluar jamaah",
+                    "Memastikan jamaah tidak membawa barang berbahaya",
+                    "Memberikan informasi kepada jamaah tentang lokasi dan acara",
+                    "Berkoordinasi dengan tim keamanan untuk antisipasi kerumunan",
+                    "Menutup gerbang jika kapasitas sudah penuh"
+                ],
+                authorities: [
+                    "Melarang masuk jika kapasitas sudah penuh",
+                    "Meminta jamaah untuk diperiksa secara acak",
+                    "Menutup sementara gerbang jika terjadi masalah"
+                ],
+                category: "security"
+            },
+            {
+                id: 12,
+                name: "Tim Penyambut Jamaah Pintu Al-Fattah",
+                members: ["Kang Imam Mon-Mon (Koordinator)"],
+                tasks: [
+                    "Menyambut jamaah dengan sopan dan ramah",
+                    "Mengarahkan jamaah ke area yang sesuai (banin/banat)",
+                    "Membagikan brosur atau buku acara jika ada",
+                    "Memastikan jamaah tidak tersesat atau berada di area terlarang",
+                    "Berkoordinasi dengan tim pengatur duduk"
+                ],
+                authorities: [
+                    "Mengalihkan jamaah ke pintu lain jika terjadi kepadatan",
+                    "Meminta bantuan tim keamanan jika ada jamaah yang mengganggu"
+                ],
+                category: "guest"
+            },
+            {
+                id: 13,
+                name: "Tim Penyambut Jamaah Pintu Al-Qudus",
+                members: ["Mba Indah (Koordinator)", "Teh Tya", "Teh Meriam Efendi", "Teh Rini (ab barat)", "Teh Siti Lutfiah (ab barat)", "Mba Sofi", "Teh Dinda"],
+                tasks: [
+                    "Menyambut jamaah dengan sopan dan ramah",
+                    "Mengarahing jamaah ke area yang sesuai (banin/banat)",
+                    "Membagikan brosur atau buku acara jika ada",
+                    "Memastikan jamaah tidak tersesat atau berada di area terlarang",
+                    "Berkoordinasi dengan tim pengatur duduk"
+                ],
+                authorities: [
+                    "Mengalihkan jamaah ke pintu lain jika terjadi kepadatan",
+                    "Meminta bantuan tim keamanan jika ada jamaah yang mengganggu"
+                ],
+                category: "guest"
+            },
+            {
+                id: 14,
+                name: "Tim Pengatur Duduk Jamaah (Banin)",
+                members: ["Kang Jamali (Koordinator)", "Kang Munawir", "Kang Andi", "Kang Eka wahyudi", "Kang Burhan", "Bang Fauzan (ab barat)", "Bang Taufiq (ab barat)", "Ari (AB Bogor)", "Dadang (AB Bogor)", "Ali (AB Bogor)"],
+                tasks: [
+                    "Mengatur penempatan duduk jamaah sesuai area yang ditentukan",
+                    "Memastikan jalur evakuasi tidak terhalang",
+                    "Mengantisipasi kepadatan di area tertentu",
+                    "Membantu jamaah yang membutuhkan kursi khusus (lansia, disabilitas)",
+                    "Berkoordinasi dengan tim keamanan dan penyambut jamaah"
+                ],
+                authorities: [
+                    "Memindahkan jamaah yang duduk tidak pada tempatnya",
+                    "Menutup akses ke area yang sudah penuh",
+                    "Meminta bantuan keamanan jika jamaah tidak kooperatif"
+                ],
+                category: "guest"
+            },
+            {
+                id: 15,
+                name: "Tim Pengatur Duduk Jamaah (Banat)",
+                members: ["Mba Lastri (Koordinator)", "Mama Ina", "Mba Ifa", "Mba Diyan", "Teh Feftin", "Teh Yati (ab barat)", "Neng Siti (ab barat)", "Teh Nurya (ab barat)", "Teh Wulan"],
+                tasks: [
+                    "Mengatur penempatan duduk jamaah sesuai area yang ditentukan",
+                    "Memastikan jalur evakuasi tidak terhalang",
+                    "Mengantisipasi kepadatan di area tertentu",
+                    "Membantu jamaah yang membutuhkan kursi khusus (lansia, disabilitas)",
+                    "Berkoordinasi dengan tim keamanan dan penyambut jamaah"
+                ],
+                authorities: [
+                    "Memindahkan jamaah yang duduk tidak pada tempatnya",
+                    "Menutup akses ke area yang sudah penuh",
+                    "Meminta bantuan keamanan jika jamaah tidak kooperatif"
+                ],
+                category: "guest"
+            },
+            {
+                id: 16,
+                name: "Tim Sound & Multimedia",
+                members: ["Kang Roni (Koordinator)", "Bang Dimas (ab cianjur)", "Bang Danu (ab cianjur)", "Bang Tio (ab barat)", "Kang Nur", "Bang Zul (ab barat)", "Fajar (AB Bogor)", "Ridwan (AB Bogor)", "Agis (AB Bogor)", "Abah (AB Bogor)", "Deden (AB Bogor)", "Ilham (AB Bogor)"],
+                tasks: [
+                    "Memastikan semua peralatan sound system dan multimedia berfungsi dengan baik",
+                    "Menguji suara dan visual sebelum acara dimulai",
+                    "Mengoperasikan sound dan multimedia selama acara",
+                    "Menyiapkan backup peralatan untuk antisipasi kegagalan teknis",
+                    "Berkoordinasi dengan tim acara untuk urutan materi"
+                ],
+                authorities: [
+                    "Menghentikan sementara acara jika terjadi gangguan teknis",
+                    "Meminta waktu untuk perbaikan teknis",
+                    "Menolak penggunaan peralatan yang tidak standar"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 17,
+                name: "Tim Infaq (Banin)",
+                members: ["Kang Zainal (Koordinator)", "Kang Agus Wahyudin", "Kang Lisan", "Kang Bondan", "Kang Rifki", "Kang Aminudin", "Kang Tatang", "Bang Nandi (ab barat)"],
+                tasks: [
+                    "Menyiapkan kotak infak dan sistem pengumpulan donasi",
+                    "Memastikan transparansi dan keamanan pengumpulan dana",
+                    "Membuat laporan jumlah infak yang terkumpul",
+                    "Berkoordinasi dengan tim keamanan untuk pengamanan dana",
+                    "Memberikan tanda terima jika diperlukan"
+                ],
+                authorities: [
+                    "Menolak donasi yang mencurigakan",
+                    "Meminta pengawalan keamanan saat membawa dana",
+                    "Menutup kotak infak pada waktu yang ditentukan"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 18,
+                name: "Tim Infaq (Banat)",
+                members: ["Teh Lidya (Koordinator)", "Teh Iik", "Teh Fitri", "Teh Ami (ab barat)", "Teh Rika (ab barat)", "Teh Maya", "Teh Ela"],
+                tasks: [
+                    "Menyiapkan kotak infak dan sistem pengumpulan donasi",
+                    "Memastikan transparansi dan keamanan pengumpulan dana",
+                    "Membuat laporan jumlah infak yang terkumpul",
+                    "Berkoordinasi dengan tim keamanan untuk pengamanan dana",
+                    "Memberikan tanda terima jika diperlukan"
+                ],
+                authorities: [
+                    "Menolak donasi yang mencurigakan",
+                    "Meminta pengawalan keamanan saat membawa dana",
+                    "Menutup kotak infak pada waktu yang ditentukan"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 19,
+                name: "Tim Kesehatan (Banin)",
+                members: ["Pak Arifin. Bekasi (Koordinator)"],
+                tasks: [
+                    "Menyiapkan posko kesehatan dan obat-obatan dasar",
+                    "Menangani peserta yang mengalami pingsan, sesak nafas, atau cedera",
+                    "Berkoordinasi dengan rumah sakit terdekat jika diperlukan",
+                    "Memantau kondisi kesehatan panitia dan tamu VIP",
+                    "Membuat laporan insiden kesehatan"
+                ],
+                authorities: [
+                    "Memindahkan peserta yang sakit ke area lebih nyaman",
+                    "Memanggil ambulans jika diperlukan",
+                    "Melarang peserta yang sakit menular untuk masuk"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 20,
+                name: "Tim Kesehatan (Banat)",
+                members: ["Teh Yuyun (Koordinator)", "Teh Nisa", "Teh Evi", "Teh Regina (ab barat)", "Neng Salsa (ab barat)"],
+                tasks: [
+                    "Menyiapkan posko kesehatan dan obat-obatan dasar",
+                    "Menangani peserta yang mengalami pingsan, sesak nafas, atau cedera",
+                    "Berkoordinasi dengan rumah sakit terdekat jika diperlukan",
+                    "Memantau kondisi kesehatan panitia dan tamu VIP",
+                    "Membuat laporan insiden kesehatan"
+                ],
+                authorities: [
+                    "Memindahkan peserta yang sakit ke area lebih nyaman",
+                    "Memanggil ambulans jika diperlukan",
+                    "Melarang peserta yang sakit menular untuk masuk"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 21,
+                name: "Tim Kebersihan VIP",
+                members: ["Kang Ahmed (Koordinator)", "Kang Suharto"],
+                tasks: [
+                    "Memastikan area VIP tetap bersih dan nyaman",
+                    "Mengambil sampah secara berkala",
+                    "Menyediakan tempat sampah yang memadai",
+                    "Berkoordinasi dengan tim konsumsi untuk sampah makanan",
+                    "Membersihkan area usai acara"
+                ],
+                authorities: [
+                    "Meminta bantuan tambahan jika area terlalu kotor",
+                    "Menutup sementara area untuk dibersihkan"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 22,
+                name: "Tim AB Travel",
+                members: ["Kang Agus (Koordinator)", "Teh Sahara"],
+                tasks: [
+                    "Mengatur transportasi untuk pemateri dan tamu VIP",
+                    "Memastikan kendaraan siap dan tepat waktu",
+                    "Berkoordinasi dengan tim pengawalan untuk rute",
+                    "Menyiapkan cadangan kendaraan jika diperlukan",
+                    "Membuat laporan penggunaan kendaraan"
+                ],
+                authorities: [
+                    "Mengubah rute jika terjadi kemacetan",
+                    "Meminta pengawalan keamanan untuk kendaraan"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 23,
+                name: "Tim Perlengkapan",
+                members: ["Kang Dede (Koordinator)", "Kang Haki"],
+                tasks: [
+                    "Menyiapkan semua perlengkapan acara: tenda, kursi, panggung, dll",
+                    "Memastikan semua barang dalam kondisi baik",
+                    "Mendistribusikan perlengkapan ke tim yang membutuhkan",
+                    "Membuat inventarisasi sebelum dan sesudah acara",
+                    "Mengembalikan perlengkapan yang dipinjam"
+                ],
+                authorities: [
+                    "Meminjam perlengkapan tambahan jika diperlukan",
+                    "Menolak penggunaan perlengkapan yang rusak"
+                ],
+                category: "logistics"
+            },
+            {
+                id: 24,
+                name: "Tim PPDB SMP Al-Bahjah An-Nah",
+                members: ["Ustadzah Lulu", "Ustadzah Isti", "Ustadzah Nayla"],
+                tasks: [
+                    "Memanfaatkan acara untuk promosi sekolah",
+                    "Membuka pendaftaran bagi yang berminat",
+                    "Memberikan informasi tentang program sekolah",
+                    "Mencatat calon peserta didik yang berminat",
+                    "Berkoordinasi dengan tim humas untuk materi promosi"
+                ],
+                authorities: [
+                    "Memberikan diskon atau insentif bagi pendaftar saat acara",
+                    "Menggunakan area yang ditentukan untuk promosi"
+                ],
+                category: "logistics"
+            }
+        ];
+
+        // Fungsi untuk merender daftar tim
+        function renderTeams(teams) {
+            const teamList = document.getElementById('teamList');
+            
+            if (teams.length === 0) {
+                teamList.innerHTML = `
+                    <div class="no-results">
+                        <h3>Tidak ada tim yang ditemukan</h3>
+                        <p>Coba gunakan kata kunci pencarian yang berbeda</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            teamList.innerHTML = teams.map(team => `
+                <div class="team-card" data-team-id="${team.id}" data-category="${team.category}">
+                    <div class="team-header">
+                        <h3 class="team-title">${team.name}</h3>
+                        <button class="team-toggle">▼</button>
+                    </div>
+                    <div class="team-content">
+                        <ul class="team-members">
+                            ${team.members.map(member => `
+                                <li>${member.includes('Koordinator)') ? `<span class="coordinator">${member}</span>` : member}</li>
+                            `).join('')}
+                        </ul>
+                        
+                        <div class="tasks-list">
+                            <h4 class="section-title"><i>✅</i> Tugas & Tanggung Jawab</h4>
+                            ${team.tasks.map(task => `
+                                <div class="task-item">${task}</div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="authority-list">
+                            <h4 class="section-title"><i>🔑</i> Wewenang</h4>
+                            ${team.authorities.map(authority => `
+                                <div class="authority-item">${authority}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Tambahkan event listener untuk toggle team content
+            document.querySelectorAll('.team-header').forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    content.classList.toggle('expanded');
+                    const toggleBtn = this.querySelector('.team-toggle');
+                    toggleBtn.textContent = content.classList.contains('expanded') ? '▲' : '▼';
+                });
+            });
+        }
+        
+        // Fungsi untuk mencari tim
+        function searchTeams(query) {
+            const filteredTeams = teamsData.filter(team => {
+                const searchableText = `
+                    ${team.name}
+                    ${team.members.join(' ')}
+                    ${team.tasks.join(' ')}
+                    ${team.authorities.join(' ')}
+                `.toLowerCase();
+                
+                return searchableText.includes(query.toLowerCase());
+            });
+            
+            renderTeams(filteredTeams);
+        }
+        
+        // Fungsi untuk memfilter tim berdasarkan kategori
+        function filterTeams(category) {
+            if (category === 'all') {
+                renderTeams(teamsData);
+            } else {
+                const filteredTeams = teamsData.filter(team => team.category === category);
+                renderTeams(filteredTeams);
+            }
+        }
+        
+        // Inisialisasi aplikasi
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render semua tim pertama kali
+            renderTeams(teamsData);
+            
+            // Event listener untuk pencarian
+            document.getElementById('searchButton').addEventListener('click', function() {
+                const query = document.getElementById('searchInput').value;
+                searchTeams(query);
+            });
+            
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchTeams(this.value);
+                }
+            });
+            
+            // Event listener untuk filter buttons
+            document.querySelectorAll('.filter-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-filter');
+                    filterTeams(category);
+                });
+            });
+            
+            // Navigasi
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    document.querySelectorAll('.nav-item').forEach(nav => {
+                        nav.classList.remove('active');
+                    });
+                    
+                    this.classList.add('active');
+                    
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    const targetId = this.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
